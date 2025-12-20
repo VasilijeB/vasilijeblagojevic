@@ -211,7 +211,7 @@ function renderProjects() {
 
         const mediaHtml = project.video 
             ? `<video src="${project.video}" poster="${project.image}" autoplay loop muted playsinline class="w-full h-full object-cover"></video>`
-            : `<img src="${project.image}" alt="${project.title}" class="w-full h-full object-contain p-4 transition-transform duration-700 hover:scale-105"/>`;
+            : `<img src="${project.image}" alt="${project.title}" class="w-full h-full object-contain p-4"/>`;
 
         const tagsHtml = project.software.map(tool => 
             `<span class="px-2.5 py-1 bg-neutral-100 text-neutral-600 text-xs rounded-md font-medium border border-neutral-200">${tool}</span>`
@@ -346,10 +346,10 @@ window.openModal = (id) => {
                     ${items.join('')}
                 </div>
                 ${items.length > 1 ? `
-                <button onclick="modalScroll('prev')" class="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-4 bg-white/90 hover:bg-white shadow-2xl rounded-full text-neutral-950 transition-all transform hover:scale-110 active:scale-95 border border-neutral-200 backdrop-blur-sm">
+                <button onclick="modalScroll('prev')" class="absolute left-6 top-1/2 -translate-y-1/2 z-20 p-4 bg-white/90 hover:bg-white shadow-2xl rounded-full text-neutral-950 transition-all transform active:scale-95 border border-neutral-200 backdrop-blur-sm">
                     <i data-lucide="chevron-left" class="w-7 h-7"></i>
                 </button>
-                <button onclick="modalScroll('next')" class="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-4 bg-white/90 hover:bg-white shadow-2xl rounded-full text-neutral-950 transition-all transform hover:scale-110 active:scale-95 border border-neutral-200 backdrop-blur-sm">
+                <button onclick="modalScroll('next')" class="absolute right-6 top-1/2 -translate-y-1/2 z-20 p-4 bg-white/90 hover:bg-white shadow-2xl rounded-full text-neutral-950 transition-all transform active:scale-95 border border-neutral-200 backdrop-blur-sm">
                     <i data-lucide="chevron-right" class="w-7 h-7"></i>
                 </button>
                 ` : ''}
