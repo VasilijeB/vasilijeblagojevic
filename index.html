@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vasilije Blagojevic | Animator & 3D Artist</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              neutral: {
+                50: '#f9fafb',
+                100: '#f3f4f6',
+                200: '#e5e7eb',
+                300: '#d1d5db',
+                400: '#9ca3af',
+                500: '#6b7280',
+                600: '#4b5563',
+                700: '#374151',
+                800: '#1f2937',
+                900: '#111827',
+                950: '#030712',
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'slide-up': 'slideUp 0.5s ease-out forwards',
+              'pulse-soft': 'pulseSoft 2s infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { transform: 'translateY(20px)', opacity: '0' },
+                '100%': { transform: 'translateY(0)', opacity: '1' },
+              },
+              pulseSoft: {
+                '0%, 100%': { opacity: '1', transform: 'scale(1)' },
+                '50%': { opacity: '0.6', transform: 'scale(1.1)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      html {
+        scroll-padding-top: 100px;
+      }
+      body {
+        background-color: #ffffff;
+        color: #111827;
+        font-family: 'Inter', sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #ffffff;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #e5e7eb;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #d1d5db;
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Performance Optimizations */
+      .modal-media-item {
+        will-change: transform, opacity;
+        transform: translateZ(0);
+        backface-visibility: hidden;
+        transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      }
+
+      /* Non-active slide scale down */
+      .modal-media-item.inactive {
+        transform: scale(0.92) translateZ(0);
+        opacity: 0.4;
+      }
+
+      .snap-container {
+        scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+      }
+
+      .snap-container > div {
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+      }
+
+      /* Dot Navigation Sliding Pill */
+      .dots-container {
+        position: relative;
+        display: flex;
+        gap: 12px;
+      }
+      .dot-pill {
+        position: absolute;
+        height: 10px;
+        width: 10px;
+        background: white;
+        border-radius: 999px;
+        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), width 0.3s ease;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      /* Comparison Slider Styles */
+      .comparison-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        cursor: col-resize;
+        background: #0a0a0a;
+        user-select: none;
+      }
+      .comparison-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        will-change: clip-path;
+      }
+      .comparison-before {
+        z-index: 2;
+        clip-path: inset(0 50% 0 0);
+      }
+      .comparison-handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        background: #ffffff;
+        z-index: 3;
+        transform: translateX(-50%);
+        pointer-events: none;
+      }
+      .comparison-handle::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 40px;
+        height: 40px;
+        background: #ffffff;
+        border-radius: 50%;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 8 4 4-4 4M6 8l-4 4 4 4"/></svg>');
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 20px;
+      }
+      .comparison-label {
+        position: absolute;
+        top: 24px;
+        padding: 6px 12px;
+        background: rgba(0,0,0,0.4);
+        backdrop-filter: blur(8px);
+        color: white;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        border-radius: 4px;
+        z-index: 4;
+        pointer-events: none;
+        transition: opacity 0.3s;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+</head>
+<body class="min-h-screen bg-white text-neutral-900 selection:bg-neutral-900 selection:text-white">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-6 bg-transparent">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#hero" class="text-xl font-bold text-neutral-900 tracking-tighter">Vasilije Blagojevic</a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#projects" class="text-base font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Projects</a>
+                <a href="#about" class="text-base font-medium text-neutral-500 hover:text-neutral-900 transition-colors">About</a>
+                <a href="#contact" class="text-base font-medium text-neutral-500 hover:text-neutral-900 transition-colors">Contact</a>
+                <a href="assets/Blagojevic_Vasilije_CV.pdf" download class="inline-flex items-center gap-2 px-5 py-2 border-2 border-neutral-900 text-neutral-900 rounded-full hover:bg-neutral-900 hover:text-white transition-all text-xs font-bold uppercase tracking-wider">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    CV
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-neutral-900">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white border-b border-neutral-100 p-6 flex flex-col gap-4 shadow-xl">
+            <a href="#projects" class="text-lg font-medium text-neutral-600 hover:text-black mobile-link">Projects</a>
+            <a href="#about" class="text-lg font-medium text-neutral-600 hover:text-black mobile-link">About</a>
+            <a href="#contact" class="text-lg font-medium text-neutral-600 hover:text-black mobile-link">Contact</a>
+            <a href="assets/Blagojevic_Vasilije_CV.pdf" download class="text-lg font-bold text-neutral-900 flex items-center gap-2 mt-2">
+                <i data-lucide="download" class="w-5 h-5"></i>
+                Download CV
+            </a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-white pt-24 pb-12">
+            <div class="absolute inset-0 opacity-[0.03]" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+            <div class="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
+                
+                <!-- Profile Image -->
+                <div class="mb-6 animate-slide-up" style="animation-delay: 0.1s;">
+                  <div class="w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-neutral-50 overflow-hidden bg-neutral-100 ring-1 ring-neutral-200">
+                    <img src="assets/Profile.jpg" alt="Vasilije Blagojevic" class="w-full h-full object-cover" onerror="this.src='https://api.dicebear.com/7.x/avataaars/svg?seed=Vasilije&backgroundColor=b6e3f4'"/>
+                  </div>
+                </div>
+
+                <!-- Status Badge -->
+                <div class="mb-10 animate-slide-up" style="animation-delay: 0.2s;">
+                  <div class="inline-flex items-center gap-2.5 px-4 py-1.5 border border-neutral-200 rounded-full bg-white shadow-sm hover:shadow-md transition-shadow cursor-default">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse-soft"></span>
+                    <span class="text-[10px] font-bold tracking-[0.15em] text-neutral-600 uppercase">Open to new ventures</span>
+                  </div>
+                </div>
+
+                <!-- Headline -->
+                <h1 class="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight text-neutral-900 leading-[1.15] animate-slide-up mb-12 max-w-4xl">
+                  Make <span class="font-bold text-neutral-950">3D model designs</span> <br class="hidden md:block" /> 
+                  and <span class="font-bold text-neutral-950">animations</span> <br class="hidden md:block" />
+                  for <span class="underline decoration-neutral-100 underline-offset-[12px]">boosting your <span class="text-emerald-600 font-bold">business.</span></span>
+                </h1>
+                
+                <div class="flex flex-col sm:flex-row gap-4 animate-slide-up" style="animation-delay: 0.4s;">
+                  <a href="#projects" class="inline-flex items-center justify-center px-10 py-4 bg-emerald-600 text-white rounded-full hover:bg-emerald-700 transition-all duration-300 font-medium shadow-lg hover:shadow-xl group">
+                      Explore My Portfolio
+                      <i data-lucide="chevron-right" class="inline-block ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                  </a>
+                  <a href="assets/Blagojevic_Vasilije_CV.pdf" download class="inline-flex items-center justify-center px-10 py-4 bg-white text-neutral-900 border-2 border-neutral-900 rounded-full hover:bg-neutral-900 hover:text-white transition-all duration-300 font-medium shadow-sm hover:shadow-lg group">
+                      Download CV
+                      <i data-lucide="download" class="inline-block ml-2 w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                  </a>
+                </div>
+            </div>
+
+            <div class="absolute bottom-8 animate-bounce opacity-20 hidden md:block">
+                <i data-lucide="arrow-down" class="text-neutral-900 w-5 h-5"></i>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="projects" class="py-24 px-4 sm:px-8 bg-white">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="text-3xl font-bold text-neutral-900 mb-2 tracking-tight text-center md:text-left">Selected Projects</h2>
+                    </div>
+                    
+                    <!-- Filters Container -->
+                    <div id="filters-container" class="flex flex-wrap gap-2 justify-center md:justify-start">
+                        <!-- Filters injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Projects List -->
+                <div id="projects-grid" class="flex flex-col space-y-32">
+                    <!-- Projects injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 px-4 sm:px-8 bg-white border-t border-neutral-100">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24 items-start">
+                    
+                    <div class="space-y-12">
+                        <div>
+                            <h2 class="text-3xl font-bold text-neutral-900 mb-6 tracking-tight">About</h2>
+                            <div class="space-y-6 text-neutral-600 leading-relaxed text-lg font-light">
+                                <p>
+                                    With a degree in Computer Graphics and over three years of freelance experience, I’ve learned how to navigate the full production pipeline—taking ideas from initial 3D modeling and PBR texturing through to the final polish of motion graphics and 3D animation.
+                                </p>
+                                <p>
+                                    My day-to-day workflow is built around Blender, Maya, After Effects, and Substance Painter.
+                                </p>
+                                <p>
+                                    <span class="font-medium text-neutral-900 italic">Off-screen:</span> When I'm not behind the monitor, I dedicate my time to the <span class="font-semibold text-emerald-600">European Solidarity Corps</span> as a volunteer, contributing to  community, developing new skills, spending time abroad and making unforgettable memories.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl font-bold text-neutral-900 mb-6 flex items-center gap-2">
+                                <i data-lucide="briefcase" class="w-5 h-5 text-emerald-600"></i>
+                                Work Experience
+                            </h3>
+                            <div class="space-y-8 border-l-2 border-neutral-100 pl-6 ml-2">
+                                <div class="relative">
+                                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white shadow-sm"></div>
+                                    <h4 class="font-bold text-neutral-900">Creative Producer</h4>
+                                    <p class="text-sm text-neutral-400 font-medium uppercase tracking-wider mb-2">Replai • Mar 2025 — Nov 2025</p>
+                                    <p class="text-neutral-500 text-sm leading-relaxed">
+                                        Led a dedicated team to scale production across complex projects. Managed end-to-end cycles while maintaining high-end visual standards and optimizing rendering workflows.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-neutral-300 border-4 border-white shadow-sm"></div>
+                                    <h4 class="font-bold text-neutral-900">Junior 3D Creator</h4>
+                                    <p class="text-sm text-neutral-400 font-medium uppercase tracking-wider mb-2">Replai • Feb 2024 — Mar 2025</p>
+                                    <p class="text-neutral-500 text-sm leading-relaxed">
+                                        Developed 3D assets and animations based on concept descriptions. Implemented a custom local rendering workflow that significantly cut overhead costs.
+                                    </p>
+                                </div>
+                                <div class="relative">
+                                    <div class="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-neutral-200 border-4 border-white shadow-sm"></div>
+                                    <h4 class="font-bold text-neutral-900">Freelance 3D Artist</h4>
+                                    <p class="text-sm text-neutral-400 font-medium uppercase tracking-wider mb-2">Jan 2022 — Present</p>
+                                    <p class="text-neutral-500 text-sm leading-relaxed">
+                                        Turning initial sketches into high-quality, production-ready 3D models and animations for various digital platforms.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative group">
+                        <div class="overflow-hidden rounded-xl border border-neutral-100">
+                          <img 
+                              src="assets/Profile.jpg" 
+                              alt="Vasilije Blagojevic Workspace" 
+                              class="w-full h-auto object-cover transition-transform duration-1000 group-hover:scale-105"
+                              onerror="this.src='https://picsum.photos/800/1000'"
+                          />
+                        </div>
+                        <div class="mt-8 p-6 border border-neutral-100 rounded-xl bg-white">
+                            <h4 class="text-sm font-bold uppercase tracking-widest text-neutral-900 mb-4 flex items-center gap-2">
+                                <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
+                                Core Skills
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-neutral-50 border border-neutral-100 text-neutral-600 rounded-full text-xs font-medium">3D Modeling</span>
+                                <span class="px-3 py-1 bg-neutral-50 border border-neutral-100 text-neutral-600 rounded-full text-xs font-medium">Character Animation</span>
+                                <span class="px-3 py-1 bg-neutral-50 border border-neutral-100 text-neutral-600 rounded-full text-xs font-medium">Texturing</span>
+                                <span class="px-3 py-1 bg-neutral-50 border border-neutral-100 text-neutral-600 rounded-full text-xs font-medium">Compositing</span>
+                                <span class="px-3 py-1 bg-neutral-50 border border-neutral-100 text-neutral-600 rounded-full text-xs font-medium">Motion Graphics</span>
+                                <span class="px-3 py-1 bg-neutral-50 border border-neutral-100 text-neutral-600 rounded-full text-xs font-medium">PBR Texturing</span>
+                            </div>
+                            <a href="assets/Blagojevic_Vasilije_CV.pdf" download class="mt-6 flex items-center justify-center gap-2 w-full py-3 bg-neutral-900 text-white rounded-lg font-bold text-sm hover:bg-neutral-800 transition-colors">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                Download Full CV
+                            </a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 px-4 bg-white text-center border-t border-neutral-100">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-3xl font-bold text-neutral-900 mb-6 tracking-tight">Get in Touch</h2>
+                <p class="text-neutral-500 mb-12 text-lg font-light">
+                    Currently available for freelance opportunities and contract work. <br/>
+                    Have a project in mind?
+                </p>
+                
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button id="email-copy-link" class="group relative inline-flex items-center gap-3 px-8 py-4 bg-neutral-900 text-white rounded-full hover:bg-neutral-800 transition-all font-medium text-lg shadow-lg hover:shadow-xl hover:-translate-y-1">
+                        <i id="email-icon" data-lucide="mail" class="w-5 h-5"></i>
+                        <span id="email-text">blagojevic.vasilije@gmail.com</span>
+                        
+                        <!-- Success Tooltip -->
+                        <span id="email-copy-tooltip" class="absolute -top-12 left-1/2 -translate-x-1/2 px-3 py-1.5 bg-neutral-900 text-white text-xs rounded opacity-0 transition-opacity pointer-events-none">
+                            Address Copied!
+                        </span>
+                    </button>
+                </div>
+                
+                <footer class="mt-24 text-xs text-neutral-400 uppercase tracking-widest">
+                    © <span id="year"></span> Vasilije Blagojevic. All rights reserved.
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 hidden">
+        <div id="modal-backdrop" class="absolute inset-0 bg-white/60 backdrop-blur-md transition-opacity"></div>
+        
+        <div class="relative w-full max-w-7xl bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[95vh] animate-slide-up border border-neutral-200">
+            
+            <!-- Close Button -->
+            <button id="modal-close-btn" class="absolute top-4 right-4 z-10 p-2 bg-white/80 text-neutral-900 rounded-full hover:bg-neutral-100 transition-all backdrop-blur-sm shadow-sm">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+
+            <div class="flex flex-col lg:flex-row h-full overflow-y-auto lg:overflow-hidden">
+                <!-- Media Side -->
+                <div id="modal-media-container" class="lg:w-3/4 bg-neutral-100 flex flex-col items-center overflow-y-auto overflow-x-hidden scrollbar-thin scrollbar-thumb-neutral-200 scrollbar-track-neutral-100">
+                    <!-- Media content injected by JS -->
+                </div>
+
+                <!-- Content Side -->
+                <div class="lg:w-1/4 p-8 lg:p-10 flex flex-col bg-white overflow-y-auto border-l border-neutral-100">
+                    <div class="mb-6">
+                        <span id="modal-category" class="inline-block px-3 py-1 text-xs font-medium tracking-wider uppercase text-neutral-500 border border-neutral-200 rounded-full mb-4"></span>
+                        <h2 id="modal-title" class="text-3xl font-bold text-neutral-900 mb-2"></h2>
+                        <div class="flex items-center gap-4 text-neutral-500 text-sm">
+                            <div class="flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-4 h-4"></i>
+                                <span id="modal-year"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="modal-description-container" class="prose prose-sm mb-8">
+                        <p id="modal-description" class="text-neutral-600 leading-relaxed text-base"></p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <div class="flex items-center gap-2 mb-4 text-neutral-900 font-medium">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                            <h3>Software Stack</h3>
+                        </div>
+                        <div id="modal-software" class="flex flex-wrap gap-2">
+                            <!-- Tags injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
