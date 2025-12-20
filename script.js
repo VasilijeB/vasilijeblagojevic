@@ -13,7 +13,7 @@ const PROJECTS = [
         'assets/Assist-2.jpeg',
         'assets/Assist-6.jpeg'
       ],
-      description: 'Product visualization of an adjustable medical examination table for website showcase. Showcasing accurate mechanical rigging and leather/plastic material modeling. Rendered in multiple states to demonstrate functionality.',
+      description: 'Product visualization of an adjustable medical examination table for website showcase. Creating accurate mechanical model with product animation. Rendered in multiple states to demonstrate functionality.',
       software: ['Blender', 'Substance Painter'],
       year: '2024'
     },
