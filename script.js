@@ -66,7 +66,7 @@ const PROJECTS = [
         'assets/Helmet1.png',
         'assets/Helmet_low.png'
       ],
-      description: 'Created this stylized Viking set to focus on clean, optimized modeling for games. The goal was to keep the geometry light while using the baking process to carry the detail.',
+      description: 'Created this stylized Viking set to focus on clean, optimized modeling for games. The goal was to keep the geometry light while using the baking process to show the detail.',
       software: ['Blender', 'Substance Painter'],
       year: '2023'
     },
@@ -91,7 +91,7 @@ const PROJECTS = [
       category: 'Animation',
       image: 'assets/animation-thumb.jpg',
       video: 'assets/animation-reel.mp4',
-      description: 'Showcasing exploration into realistic body mechanics. My goal was to move beyond basic animation and find the weight in every action. I focused on parkour traversal making the timing of landings and conducted several studies on how weight shifts during complex movements. To round it out, I tackled the coordination of basketball dribbling to see how it could blend with athletic locomotion and realistic prop interaction.',
+      description: 'Showcasing exploration into realistic body mechanics. My goal was to move beyond basic animation and find the weight in every action. I focused on parkour traversal making the timing of landings and conducted several studies on how weight shifts during complex movements. I tackled the coordination of basketball dribbling to see how it could blend with athletic locomotion and realistic prop interaction.',
       software: ['Maya'],
       year: '2024'
     }
