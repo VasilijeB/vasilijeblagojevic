@@ -45,7 +45,7 @@ const PROJECTS = [
         'assets/chair5.png',
         'assets/chair6.jpeg'
       ],
-      description: 'Visualization of a pneumatic medical stool for website showcase. Detailed attention to the chrome finish  wheels, and leather seat stitching.',
+      description: 'Visualization of a pneumatic medical stool for website showcase. Detailed attention to the chrome finish  wheels, and leather seat texturing.',
       software: ['Blender', 'Cycles'],
       year: '2024'
     },
