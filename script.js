@@ -13,23 +13,7 @@ const PROJECTS = [
         'assets/Assist-2.jpeg',
         'assets/Assist-6.jpeg'
       ],
-      description: 'Product visualization of an adjustable medical examination table for website showcase. Creating accurate mechanical model with product animation. Rendered in multiple states to demonstrate functionality.',
-      software: ['Blender', 'Substance Painter'],
-      year: '2024'
-    },
-    {
-      id: '2',
-      title: 'Clinical Procedure Chair',
-      category: 'Hard Surface - Brewer',
-      image: 'assets/table2.png',
-      video: 'assets/table-animation.mp4',
-      gallery: [
-        'assets/table2.png',
-        'assets/access-HL3.jpeg',
-        'assets/access-HL7.jpeg',
-        'assets/access-HL6.jpeg'
-      ],
-      description: 'Visualization of a specialized clinical power chair. This project focuses on surface modeling for the upholstery and precision engineering for the base mechanism. The lighting setup highlights the contours and material definition.',
+      description: 'Product visualization of an adjustable medical examination table for website showcase. Showcasing accurate mechanical rigging and leather/plastic material modeling. Rendered in multiple states to demonstrate functionality.',
       software: ['Blender', 'Substance Painter'],
       year: '2024'
     },
@@ -45,9 +29,25 @@ const PROJECTS = [
         'assets/chair5.png',
         'assets/chair6.jpeg'
       ],
-      description: 'Visualization of a pneumatic medical stool for website showcase. Detailed attention to the chrome finish  wheels, and leather seat texturing.',
+      description: 'Visualization of a pneumatic medical stool for website showcase. Detailed attention to the chrome finish  wheels, and leather seat stitching.',
       software: ['Blender', 'Cycles'],
       year: '2024'
+    },
+    {
+      id: '8',
+      title: '3D Cloth modeling',
+      category: '3D Cloth modeling',
+      image: 'assets/pants_shirt.png',
+      isPortrait: true,
+      gallery: [
+        'assets/pants_shirt.png',
+        'assets/pants1.png',
+        'assets/shirt.png',
+        'assets/shirt1.png'
+      ],
+      description: 'Digital clothing created from 2D patterns to form realistic 3D models. The focus was on the natural look of the fabric, with scenes created to highlight the details of each piece.',
+      software: ['Marvelous Designer', 'Blender' ],
+      year: '2025'
     },
     {
       id: '7',
@@ -66,7 +66,7 @@ const PROJECTS = [
         'assets/Helmet1.png',
         'assets/Helmet_low.png'
       ],
-      description: 'Created this stylized Viking set to focus on clean, optimized modeling for games. The goal was to keep the geometry light while using the baking process to show the detail.',
+      description: 'Created this stylized Viking set to focus on clean, optimized modeling for games. The goal was to keep the geometry light while using the baking process to carry the detail.',
       software: ['Blender', 'Substance Painter'],
       year: '2023'
     },
@@ -91,7 +91,7 @@ const PROJECTS = [
       category: 'Animation',
       image: 'assets/animation-thumb.jpg',
       video: 'assets/animation-reel.mp4',
-      description: 'Showcasing exploration into realistic body mechanics. My goal was to move beyond basic animation and find the weight in every action. I focused on parkour traversal making the timing of landings and conducted several studies on how weight shifts during complex movements. I tackled the coordination of basketball dribbling to see how it could blend with athletic locomotion and realistic prop interaction.',
+      description: 'Showcasing exploration into realistic body mechanics. My goal was to move beyond basic animation and find the weight in every action. I focused on parkour traversal making the timing of landings and conducted several studies on how weight shifts during complex movements. To round it out, I tackled the coordination of basketball dribbling to see how it could blend with athletic locomotion and realistic prop interaction.',
       software: ['Maya'],
       year: '2024'
     }
@@ -420,5 +420,5 @@ function closeModal() {
     if (v) v.pause();
     const descContainer = document.getElementById('modal-description-container');
     const hint = descContainer.querySelector('p.italic');
-    if (hint) hint.remove();
+    hint ? hint.remove() : null;
 }
